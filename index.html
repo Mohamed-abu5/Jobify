@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>My Web App</title>
+</head>
+<body>
+  <h1>Welcome to My Web App</h1>
+  <p>Login or Sign Up below:</p>
+
+  <input id="email" placeholder="Email" />
+  <input id="password" type="password" placeholder="Password" />
+  <button id="signup">Sign Up</button>
+  <button id="login">Log In</button>
+  <p id="user-status"></p>
+
+  <hr />
+  <input id="name" placeholder="Enter your name..." />
+  <button id="btn">Say Hello</button>
+  <p id="output"></p>
+
+  <!-- Firebase SDK (modular v12) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBBEJYmXC4ZSnkpEOeXwLrByXCqiDN2fDA",
+      authDomain: "my-app-6891d.firebaseapp.com",
+      projectId: "my-app-6891d",
+      storageBucket: "my-app-6891d.appspot.com",
+      messagingSenderId: "107023197768",
+      appId: "1:107023197768:web:2dda87d4a235fca0631a7d",
+      measurementId: "G-NFDK7F73C2"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Sign Up
+    const signupBtn = document.getElementById("signup");
+    const loginBtn = document.getElementById("login");
+    const userStatus = document.getElementById("user-status");
+
+    signupBtn.addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(userCredential => {
+          userStatus.textContent = `Signed up: ${userCredential.user.email}`;
+        })
+        .catch(error => userStatus.textContent = error.message);
+    });
+
+    // Log In
+    loginBtn.addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(userCredential => {
+          userStatus.textContent = `Logged in: ${userCredential.user.email}`;
+        })
+        .catch(error => userStatus.textContent = error.message);
+    });
+  </script>
+
+  <!-- Your app logic -->
+  <script src="app.js" type="module"></script>
+</body>
+</html>
